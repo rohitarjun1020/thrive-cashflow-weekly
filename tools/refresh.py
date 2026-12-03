@@ -185,6 +185,7 @@ def extract(src):
     lmonths = ["%d-%02d" % (2025 + (2 + i) // 12, (2 + i) % 12 + 1) for i in range(ncols)]
     landlords = []
     for r in ll[1:]:
+        if not r[1]: break  # the landlord list ends at the first blank row (a mapping table sits further down since Dec'26)
         if r[1] and r[2] and isinstance(r[1], str):
             prop = re.sub(r"\s*Rent$", "", str(r[2]).strip())
             prop = {"One": "Thrive One", "Zero": "Thrive Zero", "DLF": "Thrive DLF", "Rosa": "Thrive Rosa"}.get(prop, prop)

@@ -219,7 +219,7 @@ async (page) => {
   await setHash("from=2026-04&to=2026-11&cat=All&min=0&proj=1&view=whatif");
   ok("What-if says the account is already overdrawn at the start", /Already overdrawn at the start/.test(await page.textContent("#wiSub")), await page.textContent("#wiSub"));
   await setHash("from=2026-04&to=2026-11&cat=All&min=0&proj=1");
-  ok("header gives the bank statements' last date", /bank statements to 11 Nov/.test(await page.textContent("#asOf")), await page.textContent("#asOf"));
+  ok("header gives the bank statements' last date", new RegExp("bank statements to " + await page.evaluate(() => { const d = new Date(window.CF.meta.statementsTo + "T00:00"); return d.getDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]; })).test(await page.textContent("#asOf")), await page.textContent("#asOf"));
   await page.click("#tabTx"); await page.fill("#regSearch", "PAYROLL/IDFB0020101"); await page.waitForTimeout(400);
   { const c = await page.textContent("#regCount"); ok("singular '1 line'", !/\b1 lines\b/.test(c), c); }
 

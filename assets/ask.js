@@ -125,7 +125,8 @@
       return ans({ html: `<p>${esc(name)}: tenants paid <b>${esc(L(t.v.r11 || 0))}</b> in rent and Thrive paid landlords <b>${esc(L(t.v.r26 || 0))}</b>, so rent collected covers rent paid <b>${c == null ? "–" : c.toFixed(2) + " times"}</b>.</p>${table(["Month", "Collected (₹ L)", "Paid (₹ L)", "Cover"], rows, [1, 2, 3])}${meta("Cash Flow sheet row 11 (Rent, income) and row 26 (Rent payment to landlords). " + statusOf(sel))}`, });
     }
     function landlordAns(q) {
-      const ll = T.landlords(), p = findProp(q);
+      const ms = findMonths(q), asked = ms.length === 1 && T.LL.months.includes(ms[0].key) ? ms[0].key : null; // a month named in the question
+      const ll = T.landlords(asked), p = findProp(q);
       if (p) {
         const pr = ll.props.find((x) => x.name === p);
         if (pr) return ans({ html: `<p>${esc(pr.name)} has ${pr.rows.length} landlord${pr.rows.length > 1 ? "s" : ""} with a monthly commitment of <b>${esc(L(pr.commit))}</b> (${esc(I(pr.commit))}). Paid in ${esc(T.monthLong(ll.month))}: ${esc(I(pr.v))}.</p>${table(["Landlord", "Monthly rent", "Paid " + T.monthLabel(ll.month)], pr.rows.map((r) => [esc(r.name), esc(I(r.commit)), esc(I(r.v))]), [1, 2])}${meta("Landlord Rent Payments sheet. Monthly rent is each landlord's latest regular payment to " + T.monthLong(ll.month) + ".")}` });
